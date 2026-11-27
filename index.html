@@ -161,6 +161,25 @@ td .pct{display:inline-block;min-width:52px;padding:4px 8px;border-radius:99px;f
 .soon{display:flex;align-items:center;gap:12px;border:2px dashed var(--fog);border-radius:20px;padding:18px;color:var(--graphite);font-size:.93rem}
 .soon .pill{background:var(--yellow);color:var(--purple);font-weight:800;font-size:.75rem;padding:5px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
 
+.access{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px}
+@media (max-width:640px){.access{grid-template-columns:1fr}}
+.code-card{background:var(--yellow);border-radius:20px;padding:20px;display:grid;gap:10px;align-content:start;justify-items:start}
+.code-card .code{font-family:var(--display);font-size:clamp(1.8rem,3.4vw,2.3rem);line-height:1;letter-spacing:.02em;user-select:all;word-break:break-all}
+.code-card p{font-size:.86rem;color:var(--purple)}
+.contact-card{background:var(--white);border-radius:20px;padding:20px;display:grid;gap:8px;align-content:start;min-width:0}
+.contact-card h3{font-size:1.15rem}
+.contact-card .role{font-size:.85rem;color:var(--muted)}
+.contact-card dl{margin:6px 0 4px;display:grid;gap:6px}
+.contact-card dl div{display:flex;gap:10px;flex-wrap:wrap;font-size:.93rem}
+.contact-card dt{font-weight:700;min-width:76px}
+.contact-card dd{margin:0;user-select:all;overflow-wrap:anywhere;min-width:0}
+.enroll{background:var(--purple);color:#fff;border-radius:24px;padding:28px;display:grid;gap:14px}
+.enroll h3{font-family:var(--display);font-size:clamp(1.5rem,3vw,2rem);line-height:1.1}
+.enroll p{color:#efe8f3;font-size:1rem}
+.enroll ul{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:1rem}
+.enroll li::marker{color:var(--mint)}
+.enroll-pill{display:block;background:#fff;color:var(--purple);text-decoration:none;font-weight:700;font-size:.92rem;text-align:center;padding:16px 20px;border-radius:99px;margin-top:6px;overflow-wrap:anywhere;transition:transform .15s}
+.enroll-pill:hover{transform:translateY(-2px)}
 /* nuvem */
 .nuvem{background:var(--purple);color:#fff;border-top:0;position:relative;overflow:hidden}
 .nuvem .p-intro .desc,.nuvem .who{color:#e2d8e8}
@@ -375,7 +394,40 @@ footer{background:var(--purple);color:#fff;padding-block:56px 40px}
           <li><span>Sem reajuste por 12 meses</span></li>
           <li><span>Até 5 opções de curso, com consultoria educacional</span></li>
         </ul>
-        <div class="soon"><span class="pill">Em breve</span><span>O link para fazer sua matrícula aparece aqui depois do webinar de lançamento.</span></div>
+        <div class="access">
+          <div class="code-card">
+            <span class="eyebrow" style="color:var(--purple)">Código do convênio</span>
+            <span class="code" id="oeCode">LEY_OE</span>
+            <p>Informe esse código quando enviar seus dados para a matrícula.</p>
+            <button class="btn ghost" type="button" data-copy="LEY_OE" data-target="oeCode">Copiar código</button>
+          </div>
+          <div class="contact-card">
+            <span class="eyebrow">Acesso e dúvidas</span>
+            <h3>Rafaela Faria</h3>
+            <p class="role">Partnerships Sales Executive · Open English</p>
+            <dl>
+              <div><dt>WhatsApp</dt><dd id="oeWa">(19) 98965-5505</dd></div>
+              <div><dt>E-mail</dt><dd id="oeMail">rafaela.faria@openenglish.com</dd></div>
+            </dl>
+            <div class="btn-row">
+              <a class="btn" href="https://wa.me/5519989655505" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+              <button class="btn ghost" type="button" data-copy="rafaela.faria@openenglish.com" data-target="oeMail">Copiar e-mail</button>
+            </div>
+          </div>
+        </div>
+        <div class="enroll">
+          <span class="eyebrow">Próximos passos</span>
+          <h3>Como se matricular</h3>
+          <p>Envie estes dados para a Rafaela Faria (Open English) e informe o código <b>LEY_OE</b>:</p>
+          <ul>
+            <li>Nome completo</li>
+            <li>E-mail e celular</li>
+            <li>Empresa: Leapy</li>
+            <li>Pacote escolhido</li>
+            <li>Forma de pagamento</li>
+          </ul>
+          <a class="enroll-pill" href="https://wa.me/5519989655505" target="_blank" rel="noopener">WhatsApp (19) 98965-5505 · rafaela.faria@openenglish.com</a>
+        </div>
       </div>
     </div>
   </div>
@@ -488,6 +540,13 @@ footer{background:var(--purple);color:#fff;padding-block:56px 40px}
       navigator.clipboard.writeText(n).then(function(){show("Número copiado")},function(){sel()});
     }catch(e){sel()}
     function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("waNum"));var s=getSelection();s.removeAllRanges();s.addRange(r);show("Número selecionado. Use Ctrl+C para copiar")}
+  });
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var v=b.dataset.copy,el=document.getElementById(b.dataset.target);
+      function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);show("Selecionado. Use Ctrl+C para copiar")}
+      try{navigator.clipboard.writeText(v).then(function(){show("Copiado: "+v)},sel)}catch(e){sel()}
+    });
   });
 })();
 </script>
